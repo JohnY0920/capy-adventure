@@ -152,8 +152,10 @@ export class Round {
     return this.notes.find((n) => n.state === "waiting");
   }
 
+  /** Counts only the notes that came by, so beating the boss early does not cost stars. */
   summary(): RunSummary {
-    const accuracy = this.notes.length === 0 ? 0 : this.weight / this.notes.length;
+    const played = this.hits + this.misses;
+    const accuracy = played === 0 ? 0 : this.weight / played;
     return {
       score: this.score,
       accuracy,
@@ -163,7 +165,7 @@ export class Round {
       misses: this.misses,
       bestCombo: this.bestCombo,
       powerUses: this.powerUses,
-      totalNotes: this.notes.length,
+      totalNotes: played,
     };
   }
 }
@@ -191,7 +193,7 @@ export function createSmoothClock(readAudio: () => number, readDisplay: () => nu
     const audioIsRunning = nextDisplay - audioMovedAt < 0.25;
     if (audioIsRunning) {
       const drift = audio - value;
-      value += Math.abs(drift) > 0.3 ? drift : Math.max(-elapsed * 0.05, Math.min(elapsed * 0.05, drift));
+      value += Math.abs(drift) > 0.3 ? drift : Math.max(-elapsed * 0.02, Math.min(elapsed * 0.02, drift));
     }
     return value;
   };

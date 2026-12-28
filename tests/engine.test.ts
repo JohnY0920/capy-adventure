@@ -77,6 +77,12 @@ describe("playing notes", () => {
     expect(round.summary()).toMatchObject({ hits: 4, misses: 0, stars: 3, accuracy: 1 });
   });
 
+  it("only counts the notes that came by when a fight ends early", () => {
+    const round = new Round(lessonChart(), windows);
+    round.press(round.notes[0].midi, round.notes[0].time);
+    expect(round.summary()).toMatchObject({ totalNotes: 1, accuracy: 1, stars: 3 });
+  });
+
   it("pays for holding long notes", () => {
     const round = new Round(lessonChart(), windows);
     const long = round.notes.find((n) => n.hold)!;
