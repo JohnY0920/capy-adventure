@@ -213,7 +213,7 @@ export function PlayStage({
       Object.assign(window, { __stage: { round, now: () => time, keys, noteY: (t: number) => painter.noteY(t, time, 20) } });
     }
 
-    const tick = () => {
+    const tick = (shownAt: number) => {
       frame = requestAnimationFrame(tick);
       if (pausedRef.current) {
         frozenAt ??= time;
@@ -226,7 +226,8 @@ export function PlayStage({
         frozenAt = null;
         lastTime = -Infinity;
       }
-      time = clock() - songStart;
+      // Draw for the moment this frame is shown, not the moment this code happens to run.
+      time = clock() - songStart - Math.max(0, performance.now() - shownAt) / 1000;
       if (lesson) {
         const next = round.nextWaiting();
         if (next && time > next.time) {
@@ -355,10 +356,32 @@ export function PlayStage({
             {!lesson && <span className="shrink-0 tabular-nums">{hud.score.toLocaleString("en")}</span>}
           </div>
           <div className="mt-0.5 h-2 overflow-hidden rounded-full bg-muted">
-            <div ref={progressRef} className="h-full origin-left scale-x-0 rounded-full bg-[#1f8a96]" />
+            <div ref={progressRef} className="h-full origin-left rounded-full bg-[#1f8a96]" style={{ transform: "scaleX(0)" }} />
           </div>
         </div>
       </header>
+
+      {online && (
+        <div className="relative z-10 mx-auto mb-2 flex w-[calc(100%-1rem)] max-w-[720px] items-center gap-2 rounded-full bg-card/95 px-4 py-1">
+          <span className="text-sm font-extrabold">King Croc</span>
+          <div className="h-4 flex-1 overflow-hidden rounded-full bg-muted" role="meter" aria-label="Boss health" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(online.bossHealth * 100)}>
+            <div className="h-full origin-left rounded-full bg-[#e04848] transition-transform duration-700" style={{ transform: `scaleX(${online.bossHealth})` }} />
+          </div>
+          {online.friend && (
+            <div className="flex items-center gap-1">
+              <FriendFace look={online.friend.look} emote={online.friend.emote?.mood ?? null} className={cn("size-10", !online.friend.connected && "opacity-40")} />
+              <span className="text-xs font-bold max-sm:hidden">{online.friend.connected ? "Friend" : "Friend left. Keep going!"}</span>
+            </div>
+          )}
+          <div className="flex">
+            {EMOTES.slice(0, 4).map((emote) => (
+              <button key={emote} type="button" aria-label={`Make a ${emote} face`} onClick={() => online.onEmote(emote)} className="size-9 cursor-pointer rounded-full p-0.5 transition-transform hover:scale-110 max-sm:nth-[n+3]:hidden">
+                <CapybaraArt look={{ ...look, level: 1 }} mood={emote} className="size-full" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="relative z-10 grid min-h-0 flex-1 grid-rows-[auto_1fr] md:grid-cols-[minmax(150px,1fr)_minmax(0,720px)_minmax(150px,1fr)] md:grid-rows-1">
         <div className="flex items-end justify-between gap-2 px-3 md:flex-col md:items-center md:justify-end md:gap-4 md:pb-6">
@@ -434,28 +457,6 @@ export function PlayStage({
           {online && <BossArt health={online.bossHealth} className="size-[min(15rem,20vw)]" />}
         </aside>
       </div>
-
-      {online && (
-        <div className="relative z-10 mx-auto flex w-full max-w-[720px] items-center gap-2 bg-card/95 px-3 py-1.5 max-md:mx-2 max-md:w-auto">
-          <span className="text-sm font-extrabold">King Croc</span>
-          <div className="h-4 flex-1 overflow-hidden rounded-full bg-muted" role="meter" aria-label="Boss health" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(online.bossHealth * 100)}>
-            <div className="h-full origin-left rounded-full bg-[#e04848] transition-transform duration-700" style={{ transform: `scaleX(${online.bossHealth})` }} />
-          </div>
-          {online.friend && (
-            <div className="flex items-center gap-1">
-              <FriendFace look={online.friend.look} emote={online.friend.emote?.mood ?? null} className={cn("size-10", !online.friend.connected && "opacity-40")} />
-              <span className="text-xs font-bold max-sm:hidden">{online.friend.connected ? "Friend" : "Friend left. Keep going!"}</span>
-            </div>
-          )}
-          <div className="flex">
-            {EMOTES.slice(0, 4).map((emote) => (
-              <button key={emote} type="button" aria-label={`Make a ${emote} face`} onClick={() => online.onEmote(emote)} className="size-9 cursor-pointer rounded-full p-0.5 transition-transform hover:scale-110 max-sm:nth-[n+3]:hidden">
-                <CapybaraArt look={{ ...look, level: 1 }} mood={emote} className="size-full" />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       <div className="relative z-10 mx-auto h-[clamp(120px,25dvh,210px)] w-full max-w-[720px] pb-[env(safe-area-inset-bottom)] max-md:px-2">
         <div className="relative size-full rounded-b-lg border-x-4 border-[#7a3b1d] bg-[#7a3b1d] pb-1">
