@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import { CAPYBARAS, capybaraById, makeCapybara } from "@/game/capybaras";
+import type { RunSummary } from "@/game/engine";
+import { buy, equip, isEquipped, levelFromXp, makeDaily, newSave, parseSave, pianoRank, recordRun, withToday, type Save } from "@/game/progress";
+import { SHOP } from "@/game/shop";
+import { WORLDS, type WorldId } from "@/game/songs";
+
+const DAY = "2026-12-28";
+const great: RunSummary = { score: 5000, accuracy: 0.95, stars: 3, hits: 60, perfects: 50, misses: 0, bestCombo: 60, powerUses: 2, totalNotes: 60 };
+const play = (save: Save, world: WorldId, extra = {}) => recordRun(save, { world, summary: great, ...extra }, DAY);
+
+describe("daily jobs", () => {
+  it("gives five jobs a day that a new player can open", () => {
+    for (let d = 1; d <= 28; d++) {
+      const daily = makeDaily(`2027-02-${String(d).padStart(2, "0")}`, 1);
+      expect(daily.jobs).toHaveLength(5);
+      expect(daily.jobs.every((j) => WORLDS.find((w) => w.id === j.world)!.song.minLevel === 1)).toBe(true);
+      expect(new Set(daily.jobs.map((j) => j.goal)).size).toBe(5);
+    }
+  });
+
+  it("pays $20 exactly once, when all five are done", () => {
+    let save = newSave(DAY);
+    for (let i = 0; i < 5; i++) {
+      const next = play(save, save.daily.jobs[i].world, { dailyIndex: i });
+      expect(next.report.dailyDone).not.toBeNull();
+      expect(next.report.moneyEarned).toBe(i === 4 ? 20 : 0);
+      save = next.save;
+    }
+    expect(save.money).toBe(20);
+    expect(play(save, "spring").save.money).toBe(20);
+  });
+
+  it("brings new jobs the next day and keeps the money", () => {
+    const save = { ...newSave(DAY), money: 20 };
+    const next = withToday(save, "2026-12-29");
+    expect(next.daily.date).toBe("2026-12-29");
+    expect(next.money).toBe(20);
+    expect(withToday(save, DAY)).toBe(save);
+  });
+
+  it("does not count a song nobody played", () => {
+    const idle = { ...great, stars: 0 as const, accuracy: 0, hits: 0 };
+    const { save, report } = recordRun(newSave(DAY), { world: "spring", summary: idle }, DAY);
+    expect(report.counted).toBe(false);
+    expect(save.jobsDone).toBe(0);
+    expect(save.daily.jobs.some((j) => j.done)).toBe(false);
+  });
+});
+
+describe("leveling and unlocking", () => {
+  it("levels up with experience", () => {
+    expect(levelFromXp(0).level).toBe(1);
+    expect(levelFromXp(100).level).toBe(2);
+    expect(levelFromXp(240)).toMatchObject({ level: 3, into: 0 });
+    expect(play(newSave(DAY), "spring").save.xp.mochi).toBeGreaterThan(0);
+  });
+
+  it("raises the piano rank with jobs", () => {
+    expect([0, 2, 3, 8, 16, 28, 500].map(pianoRank)).toEqual([1, 1, 2, 3, 4, 5, 5]);
+  });
+
+  it("unlocks a secret capybara from its own job only", () => {
+    expect(play(newSave(DAY), "spring").report.unlocked).toEqual([]);
+    expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty"]);
+    const once = play(newSave(DAY), "river");
+    expect(once.report.unlocked).toEqual([]);
+    expect(play(once.save, "river").report.unlocked).toEqual(["splash"]);
+  });
+
+  it("unlocks friend-only capybaras only by winning with a friend", () => {
+    let save = newSave(DAY);
+    for (const world of WORLDS) for (let i = 0; i < 4; i++) save = play(save, world.id).save;
+    expect(save.owned).not.toContain("sunny");
+    const won = play(save, "spring", { bossBeaten: true });
+    expect(won.report.unlocked).toEqual(["sunny"]);
+  });
+
+  it("keeps adding capybaras forever after all twelve", () => {
+    let save: Save = { ...newSave(DAY), owned: CAPYBARAS.map((c) => c.id) };
+    const found: string[] = [];
+    for (let i = 0; i < 40; i++) {
+      const next = play(save, "spring");
+      save = next.save;
+      found.push(...next.report.unlocked);
+    }
+    expect(found).toHaveLength(20);
+    expect(new Set(found).size).toBe(20);
+    expect(found[0]).toBe("new-1");
+    expect(new Set(found.map((id) => capybaraById(id).name)).size).toBe(20);
+  });
+
+  it("always makes the same capybara for the same number, with unique names", () => {
+    expect(makeCapybara(7)).toEqual(makeCapybara(7));
+    expect(new Set(Array.from({ length: 192 }, (_, i) => makeCapybara(i + 1).name)).size).toBe(192);
+  });
+});
+
+describe("shop", () => {
+  const hat = SHOP.find((i) => i.id === "party")!;
+  it("sells things you can afford, once", () => {
+    const poor = newSave(DAY);
+    expect(buy(poor, hat)).toBe(poor);
+    const owner = buy({ ...poor, money: 20 }, hat);
+    expect(owner.money).toBe(5);
+    expect(isEquipped(owner, hat)).toBe(true);
+    expect(buy(owner, hat)).toBe(owner);
+    expect(isEquipped(equip(owner, hat, false), hat)).toBe(false);
+  });
+});
+
+describe("saved games", () => {
+  it("survives a reload and ignores broken data", () => {
+    const { save } = play(newSave(DAY), "snow");
+    expect(parseSave(JSON.stringify(save), DAY)).toEqual(save);
+    expect(parseSave("{oops", DAY)).toEqual(newSave(DAY));
+    expect(parseSave(JSON.stringify({ version: 1, owned: ["fake"] }), DAY).owned).toEqual(newSave(DAY).owned);
+  });
+});
