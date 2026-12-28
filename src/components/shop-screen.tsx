@@ -24,7 +24,7 @@ function NotePreview({ style }: { style: NoteStyle }) {
   useEffect(() => {
     if (!ref.current) return;
     const painter = new NotePainter(ref.current, [{ midi: 67, name: "G", black: false, hotkey: "", x: 0, width: 1 }], style, 1);
-    painter.draw([{ id: 0, midi: 67, time: 0.32, duration: 0.5, hold: false, state: "waiting" }], 0, 0);
+    painter.draw([{ id: 0, midi: 67, time: 0.2, duration: 0.5, hold: false, state: "waiting" }], 0, 0);
   }, [style]);
   return <canvas ref={ref} className="h-28 w-24 rounded-2xl" style={{ background: "#14506b" }} aria-hidden data-color={keyColor(67)} />;
 }

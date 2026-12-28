@@ -53,15 +53,14 @@ export function PondIntro({
       <div className="absolute inset-0">
         <World scene="pond" decor={save ? pondDecor(save) : []} />
       </div>
-      <div className="relative flex size-full flex-col items-center justify-between gap-2 p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <h1 className="title-text pt-[3dvh] text-center text-[clamp(3rem,min(13vw,15dvh),7.5rem)] font-extrabold leading-[0.88]">
-          Capybara
-          <br />
+      <div className="relative flex size-full flex-col items-center justify-between gap-2 p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] short:grid short:grid-cols-[1fr_auto] short:grid-rows-[auto_minmax(0,1fr)] short:gap-x-6 short:px-12">
+        <h1 className="title-text pt-[3dvh] text-center text-[clamp(3rem,min(13vw,15dvh),7.5rem)] font-extrabold leading-[0.88] short:col-span-2 short:pt-0 short:text-5xl">
+          Capybara <br className="short:hidden" />
           Adventure
         </h1>
 
         {save && (
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-end">
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-end short:h-full">
             <div className="grid h-16 place-items-center sm:h-20">
               {arrived && (
                 <div className="anim-pop">
@@ -78,7 +77,7 @@ export function PondIntro({
           </div>
         )}
 
-        <div className="flex h-32 flex-col items-center justify-center gap-3">
+        <div className="flex h-32 flex-col items-center justify-center gap-3 short:h-full">
           {save && (
             <>
               <Button size="lg" onClick={invited ? onFriends : onStart}>
