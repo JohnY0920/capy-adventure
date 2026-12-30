@@ -249,6 +249,35 @@ function HeadFeature({ feature, fur }: { feature: Feature; fur: Fur }) {
           <path d="M92 32 V40 M108 32 V40" stroke="#8e2c28" strokeWidth={2.5} />
         </g>
       );
+    case "star":
+      return <path className="capy-topper" d="M100 -4 L106 12 L124 12 L110 22 L116 38 L100 28 L84 38 L90 22 L76 12 L94 12 Z" fill="#ffe066" stroke="#e0a400" strokeWidth={2} />;
+    case "moon":
+      return <path className="capy-topper" d="M118 -8 A26 26 0 1 0 118 40 A18 18 0 1 1 118 -8Z" fill="#ffe27a" stroke="#c49212" strokeWidth={2.5} />;
+    case "fish":
+      return (
+        <g className="capy-topper">
+          <ellipse cx={98} cy={16} rx={20} ry={11} fill="#ff8a4a" stroke="#c45a22" strokeWidth={2} />
+          <path d="M116 16 L132 6 V26 Z" fill="#ff8a4a" stroke="#c45a22" strokeWidth={2} />
+          <circle cx={90} cy={14} r={2.4} fill="#3a2114" />
+        </g>
+      );
+    case "cloud":
+      return <path className="capy-topper" d="M74 28 a12 12 0 0 1 10 -18 a16 16 0 0 1 30 2 a12 12 0 0 1 12 16 Z" fill="#f7fbff" stroke="#b7c6d6" strokeWidth={2.5} />;
+    case "bell":
+      return (
+        <g className="capy-topper">
+          <path d="M84 28 Q84 6 100 4 Q116 6 116 28 Z" fill="#ffd24a" stroke="#c49212" strokeWidth={2.5} />
+          <circle cx={100} cy={32} r={4} fill="#c49212" />
+          <path d="M100 4 V-4" stroke="#c49212" strokeWidth={3} />
+        </g>
+      );
+    case "fan":
+      return (
+        <g className="capy-topper">
+          <path d="M100 34 L72 8 Q100 -8 128 8 Z" fill="#7ad0e0" stroke="#2a7f90" strokeWidth={2.5} />
+          <path d="M100 34 L86 10 M100 34 L100 2 M100 34 L114 10" stroke="#2a7f90" strokeWidth={2} />
+        </g>
+      );
     default:
       return null;
   }

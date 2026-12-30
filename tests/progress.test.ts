@@ -65,7 +65,16 @@ describe("leveling and unlocking", () => {
     expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty", "konko"]);
     const once = play(newSave(DAY), "river");
     expect(once.report.unlocked).toEqual([]);
-    expect(play(once.save, "river").report.unlocked).toEqual(["splash"]);
+    expect(play(once.save, "river").report.unlocked).toEqual(["splash", "koi"]);
+  });
+
+  it("unlocks another capybara after the same song is finished 2 or 3 times", () => {
+    const save = play(newSave(DAY), "spring").save;
+    expect(save.owned).not.toContain("yuzu");
+    const twice = play(save, "spring");
+    expect(twice.report.unlocked).toEqual(["yuzu"]);
+    const thrice = play(twice.save, "spring");
+    expect(thrice.report.unlocked).toEqual(["hanami"]);
   });
 
   it("unlocks friend-only capybaras only by winning with a friend", () => {
