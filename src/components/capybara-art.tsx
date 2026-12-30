@@ -189,6 +189,66 @@ function HeadFeature({ feature, fur }: { feature: Feature; fur: Fur }) {
           <path d="M130 42 Q144 24 136 6 Q126 20 114 34Z" />
         </g>
       );
+    case "blossom":
+      return (
+        <g className="capy-topper">
+          {[0, 72, 144, 216, 288].map((deg) => (
+            <ellipse key={deg} cx={100} cy={8} rx={7} ry={12} fill="#ffb7c8" stroke="#e57f9a" strokeWidth={1.5} transform={`rotate(${deg} 100 20)`} />
+          ))}
+          <circle cx={100} cy={20} r={5} fill="#ffe066" />
+        </g>
+      );
+    case "flake":
+      return (
+        <g className="capy-topper" stroke="#8ec4e6" strokeWidth={3} strokeLinecap="round">
+          <path d="M100 -2 V38 M82 8 L118 28 M118 8 L82 28" />
+          <circle cx={100} cy={18} r={4} fill="#f4fbff" stroke="none" />
+        </g>
+      );
+    case "ears":
+      return (
+        <g className="capy-topper">
+          <ellipse cx={78} cy={2} rx={9} ry={26} fill={fur.base} stroke={fur.dark} strokeWidth={3} transform="rotate(-12 78 16)" />
+          <ellipse cx={122} cy={2} rx={9} ry={26} fill={fur.base} stroke={fur.dark} strokeWidth={3} transform="rotate(12 122 16)" />
+          <ellipse cx={78} cy={4} rx={4} ry={16} fill="#f4a9a0" transform="rotate(-12 78 16)" />
+          <ellipse cx={122} cy={4} rx={4} ry={16} fill="#f4a9a0" transform="rotate(12 122 16)" />
+        </g>
+      );
+    case "firefly":
+      return (
+        <g className="capy-twinkle">
+          <circle cx={100} cy={8} r={9} fill="#f6ff8a" />
+          <circle cx={100} cy={8} r={4} fill="#fff" />
+          <path d="M78 18 Q70 4 84 2 M122 18 Q130 4 116 2" fill="none" stroke="#d7ef7a" strokeWidth={3} strokeLinecap="round" />
+        </g>
+      );
+    case "mask":
+      return (
+        <g>
+          <path d="M62 48 Q100 28 138 48 Q132 78 100 82 Q68 78 62 48Z" fill="#fff6ea" stroke="#c45c2a" strokeWidth={3} />
+          <path d="M74 52 L86 46 L84 60Z M126 52 L114 46 L116 60Z" fill="#c45c2a" />
+          <circle cx={86} cy={58} r={3} fill="#3a2114" />
+          <circle cx={114} cy={58} r={3} fill="#3a2114" />
+          <path d="M94 70 Q100 76 106 70" fill="none" stroke="#c45c2a" strokeWidth={2.5} strokeLinecap="round" />
+        </g>
+      );
+    case "band":
+      return (
+        <g>
+          <path d="M48 52 Q100 40 152 52 L150 64 Q100 52 50 64Z" fill="#2c3138" />
+          <path d="M148 54 Q176 48 168 78 Q158 66 146 62Z" fill="#2c3138" />
+          <circle cx={100} cy={54} r={5} fill="#e8eef5" />
+        </g>
+      );
+    case "lantern":
+      return (
+        <g className="capy-topper">
+          <path d="M100 -6 V6" stroke="#8e2c28" strokeWidth={3} />
+          <rect x={84} y={4} width={32} height={28} rx={10} fill="#ff6b4a" stroke="#8e2c28" strokeWidth={2.5} />
+          <path d="M90 12 H110 M90 20 H110" stroke="#ffd27a" strokeWidth={2.5} />
+          <path d="M92 32 V40 M108 32 V40" stroke="#8e2c28" strokeWidth={2.5} />
+        </g>
+      );
     default:
       return null;
   }

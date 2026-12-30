@@ -61,8 +61,8 @@ describe("leveling and unlocking", () => {
   });
 
   it("unlocks a secret capybara from its own job only", () => {
-    expect(play(newSave(DAY), "spring").report.unlocked).toEqual([]);
-    expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty"]);
+    expect(play(newSave(DAY), "spring").report.unlocked).toEqual(["sakura"]);
+    expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty", "konko"]);
     const once = play(newSave(DAY), "river");
     expect(once.report.unlocked).toEqual([]);
     expect(play(once.save, "river").report.unlocked).toEqual(["splash"]);
@@ -76,7 +76,7 @@ describe("leveling and unlocking", () => {
     expect(won.report.unlocked).toEqual(["sunny"]);
   });
 
-  it("keeps adding capybaras forever after all twelve", () => {
+  it("keeps adding capybaras forever after every named one", () => {
     let save: Save = { ...newSave(DAY), owned: CAPYBARAS.map((c) => c.id) };
     const found: string[] = [];
     for (let i = 0; i < 40; i++) {

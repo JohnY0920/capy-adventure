@@ -18,6 +18,13 @@ export type Feature =
   | "leaf"
   | "bow"
   | "horns"
+  | "blossom"
+  | "flake"
+  | "ears"
+  | "firefly"
+  | "mask"
+  | "band"
+  | "lantern"
   | "none";
 
 export interface Fur {
@@ -188,6 +195,83 @@ export const CAPYBARAS: readonly Capybara[] = [
     moveName: "Golden Belly Flop",
     about: "The rarest capybara in the whole pond.",
     unlock: { kind: "friend", wins: 4, clue: "Beat the boss with a friend 4 times." },
+  },
+  {
+    id: "sakura",
+    name: "Sakura",
+    mood: "cute",
+    feature: "blossom",
+    fur: { base: "#f0a8b8", dark: "#b85d78", light: "#ffe4ec" },
+    move: "rainbow",
+    moveName: "Petal Spin",
+    about: "Saves one cherry blossom for every song.",
+    unlock: { kind: "job", world: "spring", need: "finish", amount: 1, clue: "Finish Hot Spring Helper." },
+  },
+  {
+    id: "konko",
+    name: "Konko",
+    mood: "happy",
+    feature: "flake",
+    fur: { base: "#d5e7f4", dark: "#7ea3c0", light: "#ffffff" },
+    move: "burst",
+    moveName: "Snowball Bounce",
+    about: "Hums Yuki while the snow falls.",
+    unlock: { kind: "job", world: "snow", need: "combo", amount: 15, clue: "Reach a 15 combo on Snow Delivery." },
+  },
+  {
+    id: "mimi",
+    name: "Mimi",
+    mood: "silly",
+    feature: "ears",
+    fur: { base: "#f3d7b0", dark: "#b88758", light: "#fff4e4" },
+    move: "magnet",
+    moveName: "Hop Hop",
+    about: "Long ears, short attention span, excellent cake taster.",
+    unlock: { kind: "job", world: "candy", need: "finish", amount: 1, clue: "Finish Candy Chef." },
+  },
+  {
+    id: "hotaru",
+    name: "Hotaru",
+    mood: "cute",
+    feature: "firefly",
+    fur: { base: "#c6d86a", dark: "#6d7d2c", light: "#f4f8c8" },
+    move: "shield",
+    moveName: "Little Lantern",
+    about: "Glows when the song gets quiet.",
+    unlock: { kind: "job", world: "space", need: "combo", amount: 25, clue: "Reach a 25 combo as the Star Collector." },
+  },
+  {
+    id: "kitsune",
+    name: "Kitsune",
+    mood: "silly",
+    feature: "mask",
+    fur: { base: "#e08a45", dark: "#9a4e1c", light: "#ffd7b0" },
+    move: "double",
+    moveName: "Fox Trick",
+    about: "Wears a fox mask and pretends that counts as hiding.",
+    unlock: { kind: "friend", wins: 5, clue: "Beat the boss with a friend 5 times." },
+  },
+  {
+    id: "shinobi",
+    name: "Shinobi",
+    mood: "scary",
+    feature: "band",
+    fur: { base: "#5d6470", dark: "#2c3138", light: "#c5ccd6" },
+    move: "magnet",
+    moveName: "Shadow Step",
+    about: "Very sneaky. Still sits in the bath like everyone else.",
+    unlock: { kind: "friend", wins: 6, clue: "Beat the boss with a friend 6 times." },
+  },
+  {
+    id: "matsuri",
+    name: "Matsuri",
+    mood: "happy",
+    feature: "lantern",
+    fur: { base: "#e25b4a", dark: "#8e2c28", light: "#ffd0c8" },
+    move: "burst",
+    moveName: "Festival Drum",
+    about: "Brings a lantern to every boss fight.",
+    unlock: { kind: "friend", wins: 7, clue: "Beat the boss with a friend 7 times." },
   },
 ];
 

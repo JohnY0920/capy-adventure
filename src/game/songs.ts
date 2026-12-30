@@ -71,14 +71,6 @@ function melody(text: string): MelodyNote[] {
     });
 }
 
-const THIRD = "0.3333";
-const TWO_THIRDS = "0.6667";
-const triplet = (name: string) => `${name}:${THIRD} ${name}:${THIRD} ${name}:${THIRD}`;
-const lilt = (a: string, b: string) => `${a}:${TWO_THIRDS} ${b}:${THIRD}`;
-
-const TWINKLE_A = "C C G G | A A G:2 | F F E E | D D C:2";
-const TWINKLE_B = "G G F F | E E D:2";
-
 export const WORLDS: readonly World[] = [
   {
     id: "spring",
@@ -86,12 +78,15 @@ export const WORLDS: readonly World[] = [
     place: "Bubbling Hot Spring",
     story: "Warm up the pools so everyone can soak.",
     song: {
-      title: "Mary Had a Little Lamb",
-      bpm: 112,
-      melody: melody("E D C D | E E E:2 | D D D:2 | E G G:2 | E D C D | E E E E | D D E D | C:4"),
-      chords: ["C", "C", "G", "C", "C", "C", "G", "C"],
+      title: "Sakura Sakura",
+      bpm: 92,
+      melody: melody(
+        "E E F:2 | E E F:2 | E F G F | E D C:2 | E E F:2 | E E F:2 | E F G F | E D C:2 | " +
+          "D D E D | C D E:2 | D D C D | E D C:2",
+      ),
+      chords: ["C", "C", "C", "C", "C", "C", "C", "C", "G", "C", "G", "C"],
       chordBeats: 4,
-      repeats: 2,
+      repeats: 1,
       accelerate: 1,
       minLevel: 1,
     },
@@ -102,13 +97,13 @@ export const WORLDS: readonly World[] = [
     place: "Snowy Town",
     story: "Ring the sleigh bells and deliver every present.",
     song: {
-      title: "Jingle Bells",
-      bpm: 132,
+      title: "Yuki",
+      bpm: 108,
       melody: melody(
-        "E E E:2 | E E E:2 | E G C D | E:4 | F F F F | F E E E | E D D E | D:2 G:2 | " +
-          "E E E:2 | E E E:2 | E G C D | E:4 | F F F F | F E E E | G G F D | C:4",
+        "G G E G | G E D C | G G E G | G E D:2 | G E G E | D C D E | G E D C | C:4 | " +
+          "G G E G | G E D C | G G E G | G E D:2 | G E G E | D C D E | G E D C | C:4",
       ),
-      chords: ["C", "C", "C", "C", "F", "C", "G", "G", "C", "C", "C", "C", "F", "C", "G", "C"],
+      chords: ["C", "C", "C", "C", "G", "G", "G", "C", "C", "C", "C", "C", "G", "G", "G", "C"],
       chordBeats: 4,
       repeats: 1,
       accelerate: 1,
@@ -121,15 +116,14 @@ export const WORLDS: readonly World[] = [
     place: "Candy Hills",
     story: "Stir the syrup to the beat and bake a giant cake.",
     song: {
-      title: "Ode to Joy",
-      bpm: 126,
+      title: "Usagi",
+      bpm: 116,
       melody: melody(
-        "E E F G | G F E D | C C D E | E:1.5 D:0.5 D:2 | E E F G | G F E D | C C D E | D:1.5 C:0.5 C:2 | " +
-          "D D E C | D E:0.5 F:0.5 E C | D E:0.5 F:0.5 E D | C D G:2 | E E F G | G F E D | C C D E | D:1.5 C:0.5 C:2",
+        "C D E C | D E G:2 | E D C D | E:2 G:2 | G E G E | D:2 C:2 | C D E C | D E G:2 | E D C D | C:4",
       ),
-      chords: ["C", "G", "C", "G", "C", "G", "C", "C", "G", "G", "G", "G", "C", "G", "C", "C"],
+      chords: ["C", "C", "G", "C", "C", "C", "C", "C", "G", "C"],
       chordBeats: 4,
-      repeats: 1,
+      repeats: 2,
       accelerate: 1,
       minLevel: 1,
     },
@@ -140,16 +134,15 @@ export const WORLDS: readonly World[] = [
     place: "Outer Space",
     story: "Float past the planets and catch falling stars.",
     song: {
-      title: "Twinkle Twinkle Little Star",
-      bpm: 104,
-      melody: melody(`${TWINKLE_A} | ${TWINKLE_B} | ${TWINKLE_B} | ${TWINKLE_A}`),
-      chords: [
-        "C", "C", "F", "C", "F", "C", "G", "C",
-        "C", "F", "C", "G", "C", "F", "C", "G",
-        "C", "C", "F", "C", "F", "C", "G", "C",
-      ],
+      title: "Hotaru no Hikari",
+      bpm: 88,
+      melody: melody(
+        "C:2 | F:1.5 F:0.5 | F A | G:1.5 F:0.5 | G A | F:1.5 F:0.5 | A c | B:2 | " +
+          "A:1.5 F:0.5 | F A | G:1.5 F:0.5 | G A | F:1.5 D:0.5 | D C | F:2",
+      ),
+      chords: ["F", "F", "F", "C", "C", "F", "F", "C", "F", "F", "C", "C", "F", "G", "F"],
       chordBeats: 2,
-      repeats: 1,
+      repeats: 2,
       accelerate: 1,
       minLevel: 2,
     },
@@ -160,15 +153,15 @@ export const WORLDS: readonly World[] = [
     place: "Jungle River",
     story: "Paddle past the parrots without tipping the boat.",
     song: {
-      title: "Row, Row, Row Your Boat",
-      bpm: 76,
+      title: "Soran Bushi",
+      bpm: 118,
       melody: melody(
-        `C C | ${lilt("C", "D")} E | ${lilt("E", "D")} ${lilt("E", "F")} | G:2 | ` +
-          `${triplet("c")} ${triplet("G")} | ${triplet("E")} ${triplet("C")} | ${lilt("G", "F")} ${lilt("E", "D")} | C:2`,
+        "E:0.5 E:0.5 G A:2 | G E D C | D:2 E:2 | G A c A | G E D E | " +
+          "E:0.5 E:0.5 G A:2 | G E D C | D:2 C:2",
       ),
-      chords: ["C", "C", "C", "C", "C", "C", "G", "C"],
-      chordBeats: 2,
-      repeats: 3,
+      chords: ["C", "C", "C", "G", "C", "C", "C", "C"],
+      chordBeats: 4,
+      repeats: 2,
       accelerate: 1,
       minLevel: 2,
     },
@@ -179,16 +172,15 @@ export const WORLDS: readonly World[] = [
     place: "Spooky Mansion",
     story: "Tiptoe through the hall. It gets faster and faster!",
     song: {
-      title: "In the Hall of the Mountain King",
-      bpm: 84,
+      title: "Itsuki no Komoriuta",
+      bpm: 92,
       melody: melody(
-        "C:0.5 D:0.5 Eb:0.5 F:0.5 G:0.5 Eb:0.5 G:1 | F#:0.5 D:0.5 F#:1 F:0.5 Db:0.5 F:1 | " +
-          "C:0.5 D:0.5 Eb:0.5 F:0.5 G:0.5 Eb:0.5 G:0.5 c:0.5 | Bb:0.5 G:0.5 Eb:0.5 G:0.5 Bb:2",
+        "A C D E | D C A:2 | G A C D | C A G:2 | E G A C | A G E D | C D E D | C:2 A:2",
       ),
-      chords: ["Cm", "Cm", "Cm", "Eb"],
+      chords: ["Cm", "Cm", "Cm", "Cm", "Eb", "Cm", "Cm", "Cm"],
       chordBeats: 4,
-      repeats: 4,
-      accelerate: 1.13,
+      repeats: 3,
+      accelerate: 1.12,
       minLevel: 3,
     },
   },
