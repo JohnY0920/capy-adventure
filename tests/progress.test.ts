@@ -79,10 +79,18 @@ describe("leveling and unlocking", () => {
 
   it("unlocks friend-only capybaras only by winning with a friend", () => {
     let save = newSave(DAY);
-    for (const world of WORLDS) for (let i = 0; i < 4; i++) save = play(save, world.id).save;
+    for (const world of WORLDS) for (let i = 0; i < 3; i++) save = play(save, world.id).save;
     expect(save.owned).not.toContain("sunny");
-    const won = play(save, "spring", { bossBeaten: true });
-    expect(won.report.unlocked).toEqual(["sunny"]);
+    const won = play(save, "candy", { bossBeaten: true });
+    expect(won.report.unlocked).toContain("sunny");
+    expect(won.save.owned).toContain("sunny");
+  });
+
+  it("unlocks a capybara after the same song is finished 4 times", () => {
+    let save = newSave(DAY);
+    for (let i = 0; i < 3; i++) save = play(save, "snow").save;
+    expect(save.owned).not.toContain("korori");
+    expect(play(save, "snow").report.unlocked).toContain("korori");
   });
 
   it("keeps adding capybaras forever after every named one", () => {
