@@ -64,7 +64,7 @@ describe("leveling and unlocking", () => {
     expect(play(newSave(DAY), "spring").report.unlocked).toEqual(["sakura"]);
     expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty"]);
     const once = play(newSave(DAY), "river");
-    expect(once.report.unlocked).toEqual([]);
+    expect(once.report.unlocked).toEqual(["shizuku"]);
     expect(play(once.save, "river").report.unlocked).toEqual(["splash"]);
   });
 
@@ -117,8 +117,39 @@ describe("leveling and unlocking", () => {
       seen.push(...next.report.unlocked);
       save = next.save;
     }
-    expect(seen).toEqual(["frosty", "fubuki", "shiro", "korori", "shimoyo"]);
+    expect(seen).toEqual(["frosty", "fubuki", "shiro", "tsurara", "korori"]);
     expect(save.owned).not.toContain("konko");
+  });
+
+  it("adds 50 job capybaras unlocked by finishes, stars, or combos", () => {
+    const added = CAPYBARAS.filter((capybara) => capybara.unlock.kind === "job").slice(41);
+    expect(CAPYBARAS).toHaveLength(101);
+    expect(added).toHaveLength(50);
+    expect(new Set(CAPYBARAS.map((capybara) => capybara.id)).size).toBe(101);
+    expect(new Set(CAPYBARAS.map((capybara) => capybara.name)).size).toBe(101);
+    expect(new Set(added.map((capybara) => (capybara.unlock.kind === "job" ? capybara.unlock.need : "")))).toEqual(
+      new Set(["finish", "stars", "combo"]),
+    );
+    expect(added.every((capybara) => capybara.unlock.kind === "job")).toBe(true);
+  });
+
+  it("unlocks a star capybara and a combo capybara one at a time", () => {
+    let save = newSave(DAY);
+    const seen: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const next = play(save, "spring");
+      expect(next.report.unlocked).toHaveLength(1);
+      seen.push(...next.report.unlocked);
+      save = next.save;
+    }
+    expect(seen).toEqual(["sakura", "yuzu", "hanami", "botan", "momiji", "ume"]);
+    expect(save.owned).not.toContain("tsubame");
+    for (let i = 0; i < 8 && !save.owned.includes("tsubame"); i++) {
+      const next = play(save, "spring");
+      expect(next.report.unlocked.length).toBeLessThanOrEqual(1);
+      save = next.save;
+    }
+    expect(save.owned).toContain("tsubame");
   });
 
   it("keeps adding capybaras forever after every named one", () => {

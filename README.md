@@ -8,7 +8,7 @@ A falling-notes piano game about capybaras. Press the right piano key as each dr
 - **Jobs.** Six places, each with a Japanese song: Sakura Sakura, Yuki, Usagi, Hotaru no Hikari, Soran Bushi, and Itsuki no Komoriuta. Harder songs and more piano keys (5, then 8, then 13) open as your Piano Rank goes up.
 - **Daily jobs.** Five new jobs each day. Finishing all five pays $20 of pretend money. The day changes at midnight on the player's device.
 - **Shop.** Hats, glasses, note styles and pond decorations.
-- **Capybaras.** 3 to start with, 41 secret ones from jobs, and 7 from beating the boss with a friend. Finishing a song unlocks one secret capybara from that song. Finish it again to meet the next one. After all 51, every 2 jobs brings a new one, forever.
+- **Capybaras.** 3 to start with, 91 secret ones from jobs, and 7 from beating the boss with a friend. Job secrets unlock by finishing a song, earning stars, or reaching a combo. Finishing a song unlocks one secret capybara from that song. Finish it again to meet the next one. After all 101, every 2 jobs brings a new one, forever.
 - **Friends.** One player makes a room and the other joins with its 4-letter code. Both play the same song and hurt the same boss.
 
 Play by touch, mouse or computer keyboard: `A S D F G H J K` are the white keys, `W E T Y U` are the black keys, `Space` uses the special move and `Esc` pauses.
@@ -37,7 +37,7 @@ npm run build
 | --- | --- |
 | `src/game/songs.ts` | Songs, difficulty and how a song becomes falling notes |
 | `src/game/engine.ts` | Timing, scoring, special moves and the smooth clock |
-| `src/game/capybaras.ts` | The 51 capybaras and the generator for new ones |
+| `src/game/capybaras.ts` | The 101 capybaras and the generator for new ones |
 | `src/game/progress.ts` | Levels, daily jobs, money and unlocks |
 | `src/game/audio.ts` | Piano and sound effects, made in the browser |
 | `src/components/` | Screens, capybara art and backgrounds |
