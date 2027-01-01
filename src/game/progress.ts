@@ -219,6 +219,32 @@ function ruleMet(capybara: Capybara, save: Save): boolean {
   return value >= rule.amount;
 }
 
+const NEED_ORDER = { finish: 0, stars: 1, combo: 2 } as const;
+
+/** One finished song gives the next waiting capybara from that song only. */
+function nextSongCapybara(save: Save, world: WorldId): Capybara | undefined {
+  return CAPYBARAS.filter((capybara) => {
+    const rule = capybara.unlock;
+    return rule.kind === "job" && rule.world === world && !save.owned.includes(capybara.id) && ruleMet(capybara, save);
+  }).sort((a, b) => {
+    const left = a.unlock;
+    const right = b.unlock;
+    if (left.kind !== "job" || right.kind !== "job") return 0;
+    return left.amount - right.amount || NEED_ORDER[left.need] - NEED_ORDER[right.need] || CAPYBARAS.indexOf(a) - CAPYBARAS.indexOf(b);
+  })[0];
+}
+
+function nextFriendCapybara(save: Save): Capybara | undefined {
+  return CAPYBARAS.filter((capybara) => capybara.unlock.kind === "friend" && !save.owned.includes(capybara.id) && ruleMet(capybara, save)).sort(
+    (a, b) => {
+      const left = a.unlock;
+      const right = b.unlock;
+      if (left.kind !== "friend" || right.kind !== "friend") return 0;
+      return left.wins - right.wins;
+    },
+  )[0];
+}
+
 export function recordRun(before: Save, run: Run, date = todayKey()): { save: Save; report: RunReport } {
   const save = structuredClone(withToday(before, date));
   const { summary } = run;
@@ -264,11 +290,12 @@ export function recordRun(before: Save, run: Run, date = todayKey()): { save: Sa
   if (run.bossBeaten) save.friendWins++;
 
   const hadEveryone = CAPYBARAS.every((c) => save.owned.includes(c.id));
-  for (const candidate of CAPYBARAS) {
-    if (!save.owned.includes(candidate.id) && ruleMet(candidate, save)) {
-      save.owned.push(candidate.id);
-      unlocked.push(candidate.id);
-    }
+  const friend = run.bossBeaten ? nextFriendCapybara(save) : undefined;
+  const song = counted ? nextSongCapybara(save, run.world) : undefined;
+  const next = friend ?? song;
+  if (next) {
+    save.owned.push(next.id);
+    unlocked.push(next.id);
   }
   if (hadEveryone && counted) {
     save.sinceNewCapybara++;

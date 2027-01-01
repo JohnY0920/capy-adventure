@@ -62,10 +62,32 @@ describe("leveling and unlocking", () => {
 
   it("unlocks a secret capybara from its own job only", () => {
     expect(play(newSave(DAY), "spring").report.unlocked).toEqual(["sakura"]);
-    expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty", "konko"]);
+    expect(play(newSave(DAY), "snow").report.unlocked).toEqual(["frosty"]);
     const once = play(newSave(DAY), "river");
     expect(once.report.unlocked).toEqual([]);
-    expect(play(once.save, "river").report.unlocked).toEqual(["splash", "koi"]);
+    expect(play(once.save, "river").report.unlocked).toEqual(["splash"]);
+  });
+
+  it("unlocks only one capybara from the song that was just finished", () => {
+    let save = newSave(DAY);
+    for (let i = 0; i < 6; i++) {
+      save = {
+        ...save,
+        worlds: {
+          ...save.worlds,
+          snow: { finishes: i + 1, bestStars: 3, bestCombo: 60, bestScore: 5000 },
+        },
+      };
+    }
+    const spring = play(save, "spring");
+    expect(spring.report.unlocked).toEqual(["sakura"]);
+    expect(spring.save.owned).not.toContain("frosty");
+    expect(spring.save.owned).not.toContain("korori");
+
+    const snow = play(spring.save, "snow");
+    expect(snow.report.unlocked).toEqual(["fubuki"]);
+    expect(snow.save.owned).not.toContain("frosty");
+    expect(snow.save.owned).not.toContain("korori");
   });
 
   it("unlocks another capybara after the same song is finished 2 or 3 times", () => {
@@ -82,15 +104,21 @@ describe("leveling and unlocking", () => {
     for (const world of WORLDS) for (let i = 0; i < 3; i++) save = play(save, world.id).save;
     expect(save.owned).not.toContain("sunny");
     const won = play(save, "candy", { bossBeaten: true });
-    expect(won.report.unlocked).toContain("sunny");
+    expect(won.report.unlocked).toEqual(["sunny"]);
     expect(won.save.owned).toContain("sunny");
   });
 
   it("unlocks a capybara after the same song is finished 4 times", () => {
     let save = newSave(DAY);
-    for (let i = 0; i < 3; i++) save = play(save, "snow").save;
-    expect(save.owned).not.toContain("korori");
-    expect(play(save, "snow").report.unlocked).toContain("korori");
+    const seen: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      const next = play(save, "snow");
+      expect(next.report.unlocked.length).toBeLessThanOrEqual(1);
+      seen.push(...next.report.unlocked);
+      save = next.save;
+    }
+    expect(seen).toEqual(["frosty", "fubuki", "shiro", "korori", "shimoyo"]);
+    expect(save.owned).not.toContain("konko");
   });
 
   it("keeps adding capybaras forever after every named one", () => {
